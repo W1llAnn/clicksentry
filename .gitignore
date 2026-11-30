@@ -1,0 +1,27 @@
+# --- секреты ---
+.env
+
+# --- данные и артефакты ---
+data/
+artifacts/
+*.parquet
+*.csv
+*.csv.gz
+*.zip
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- airflow ---
+airflow.db
+logs/
