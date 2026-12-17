@@ -78,6 +78,96 @@ def _grid(ax) -> None:
     ax.spines[["top", "right"]].set_visible(False)
 
 
+# ---------------------------------------------------------------------------------------------- данные
+def data_figures(cfg: Config, store: Store, spark) -> list[str]:
+    saved: list[str] = []
+    if store.exists("marts", "hourly"):
+        hourly = store.read_parquet("marts", "hourly", partitioning=None).to_pandas()
+        hourly["day"] = pd.to_datetime(hourly["click_date"]).dt.strftime("%Y-%m-%d")
+
+        fig, ax = plt.subplots(figsize=(11, 4.2))
+        # ось X — час суток, ряды — дни кампании: так дни сравнимы по одному и тому же часу
+        days = sorted(hourly["day"].unique())
+        hours = sorted(hourly["hour"].unique())
+        width = 0.8 / len(days)
+        for index, day in enumerate(days):
+            part = hourly[hourly["day"] == day].sort_values("hour")
+            ax.bar(part["hour"] + (index - (len(days) - 1) / 2) * width, part["clicks"], width, label=_day_label(day))
+        ax.set_xticks(hours)
+        ax.set_xlabel("час суток (время клика)")
+        ax.set_title("Клики по часам суток по дням кампании", fontsize=12)
+        ax.set_ylabel("клики")
+        _counts_axis(ax, hourly["clicks"].max())
+        _legend_below(ax, len(days))
+        _grid(ax)
+        saved.append(_save(fig, cfg, "data_clicks_by_hour"))
+
+        fig, ax = plt.subplots(figsize=(11, 4.2))
+        for day in days:
+            part = hourly[hourly["day"] == day].sort_values("hour")
+            ax.plot(part["hour"], part["download_rate"], marker="o", ms=3.5, label=_day_label(day))
+        ax.set_xticks(hours)
+        ax.set_xlabel("час суток (время клика)")
+        ax.set_title("Конверсия клика в установку по часам суток", fontsize=12)
+        ax.set_ylabel("доля установок")
+        ax.yaxis.set_major_formatter(PERCENT)
+        _legend_below(ax, len(days))
+        _grid(ax)
+        saved.append(_save(fig, cfg, "data_download_rate_by_hour"))
+
+    if store.exists("marts", "channel"):
+        channel = store.read_parquet("marts", "channel", partitioning=None).to_pandas()
+        top = channel.sort_values("clicks", ascending=False).head(15).reset_index(drop=True)
+        fig, ax = plt.subplots(figsize=(11, 4.2))
+        ax.bar(np.arange(len(top)), top["clicks"], color="#4c72b0", label="клики")
+        ax.set_xticks(np.arange(len(top)), [f"канал {c}" for c in top["channel"]], rotation=45, ha="right")
+        ax.set_ylabel("клики")
+        _counts_axis(ax, top["clicks"].max())
+        twin = ax.twinx()
+        twin.plot(np.arange(len(top)), top["download_rate"], "o-", color="#c44e52", label="конверсия")
+        twin.yaxis.set_major_formatter(PERCENT)
+        twin.set_ylabel("доля установок")
+        ax.set_title("Топ-15 каналов по числу кликов и их конверсия", fontsize=12)
+        _grid(ax)
+        saved.append(_save(fig, cfg, "data_channel"))
+
+    if store.exists("marts", "device_os"):
+        frame = store.read_parquet("marts", "device_os", partitioning=None).to_pandas()
+        fig, axes = plt.subplots(1, 2, figsize=(12, 4.2))
+        for ax, column, title in zip(axes, ("device", "os"), ("Устройство", "ОС")):
+            part = frame.groupby(column)[["clicks", "downloads"]].sum().sort_values("clicks", ascending=False).head(10)
+            share = part["clicks"] / frame["clicks"].sum()
+            ax.bar(np.arange(len(part)), share, color="#55a868")
+            ax.set_xticks(np.arange(len(part)), [str(v) for v in part.index])
+            ax.set_title(f"Доля кликов: топ-10 {title.lower()}", fontsize=11)
+            ax.set_xlabel(title)
+            ax.yaxis.set_major_formatter(PERCENT)
+            _grid(ax)
+        fig.suptitle("Структура трафика по устройствам и операционным системам", fontsize=12)
+        fig.tight_layout(rect=(0, 0, 1, 0.93))
+        saved.append(_save(fig, cfg, "data_device_os"))
+
+    if store.exists("clicks"):
+        from pyspark.sql import functions as F
+
+        per_ip = read_clicks_parquet(spark, store.spark_path("clicks")).groupBy("ip").agg(F.count(F.lit(1)).alias("clicks"))
+        clicks = per_ip.select("clicks").toPandas()["clicks"].to_numpy()
+        fig, ax = plt.subplots(figsize=(8, 4.2))
+        # большинство IP кликают 1–2 раза, хвост — тысячи кликов: нужна логарифмическая шкала
+        ax.hist(clicks, bins=np.logspace(0, np.log10(max(2, clicks.max())), 40), color="#8172b2")
+        ax.set_xscale("log")
+        ticks = [10**power for power in range(0, 5) if 10**power <= max(2, clicks.max())]
+        ax.set_xticks(ticks, [f"{_int(tick)}" for tick in ticks])
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.set_title(f"Активность IP: {_int(len(clicks))} адресов, от 1 до {_int(clicks.max())} кликов", fontsize=12)
+        ax.set_xlabel("кликов с одного IP (логарифмическая шкала)")
+        ax.set_ylabel("число IP")
+        _counts_axis(ax, len(clicks))
+        _grid(ax)
+        saved.append(_save(fig, cfg, "data_ip_activity"))
+    return saved
+
+
 # ---------------------------------------------------------------------------------------------- хранение
 def storage_figures(cfg: Config, store: Store) -> list[str]:
     saved: list[str] = []

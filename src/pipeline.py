@@ -36,6 +36,7 @@ STEPS: list[Step] = [
         optional=True,
     ),
     Step("clean_dedup", "src.etl.clean", "run_clean", ("to_parquet",), "чистка и дедупликация"),
+    Step("build_features", "src.features.build", "run_features", ("clean_dedup",), "признаки"),
 ]
 
 STEPS_BY_NAME = {step.name: step for step in STEPS}
