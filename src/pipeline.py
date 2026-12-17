@@ -37,6 +37,10 @@ STEPS: list[Step] = [
     ),
     Step("clean_dedup", "src.etl.clean", "run_clean", ("to_parquet",), "чистка и дедупликация"),
     Step("build_features", "src.features.build", "run_features", ("clean_dedup",), "признаки"),
+    Step("train_baseline", "src.training.baseline", "run_baseline", ("build_features",), "Spark MLlib, логрегрессия"),
+    Step("train_lgbm", "src.training.lgbm", "run_lgbm", ("build_features",), "LightGBM"),
+    Step("finetune_lgbm", "src.training.finetune", "run_finetune", ("train_lgbm",), "дотюнинг на «новых данных»"),
+    Step("evaluate", "src.training.evaluate", "run_evaluate", ("train_baseline", "train_lgbm"), "метрики по периодам, бизнес-таблицы"),
 ]
 
 STEPS_BY_NAME = {step.name: step for step in STEPS}
