@@ -1,0 +1,15 @@
+# Профиль локального запуска на одном узле вычислений: данные лежат в каталоге data/ внутри репозитория.
+#
+#   python -m src.pipeline --profile local --steps all
+#
+storage:
+  backend: local
+  root: data
+
+spark:
+  master: local[*]          # один узел: драйвер и исполнитель в одном процессе
+  driver_memory: 8g         # подберите под свою машину: примерно 40–50 % оперативной памяти
+  ui: true                  # Spark UI: http://localhost:4040 во время выполнения шага
+
+clickhouse:
+  enabled: false            # без кластера витрины остаются в Parquet (marts/), ClickHouse не нужен

@@ -1,0 +1,15 @@
+# Зависимости пайплайна (pytest — для тестов). Версии зафиксированы: окружение воспроизводимо.
+# Java 17/21 нужна отдельно (apt install openjdk-17-jre-headless или JDK в системе).
+pyspark==4.3.0
+lightgbm==4.7.0
+pyarrow==26.0.1
+pandas==2.3.3          # PySpark 4.3 пока не поддерживает pandas >= 3 (предупреждение при создании сессии)
+numpy==2.5.5
+scikit-learn==1.10.0
+python-dotenv==1.2.4
+PyYAML==6.0.4
+matplotlib==3.11.2
+clickhouse-connect==1.14.0
+boto3==1.44.23
+kaggle==2.2.5
+pytest==9.2.0

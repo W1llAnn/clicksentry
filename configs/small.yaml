@@ -1,0 +1,50 @@
+# Отладочный профиль: выборка из полного датасета и минимум ресурсов (4 ядра, драйвер 4 ГБ).
+#
+# Выборка хранится отдельно от полного датасета (data_small/), чтобы отладочные прогоны не трогали
+# его зоны. Порядок работы:
+#
+#   python -m src.subset --source data/raw/<архив соревнования>.zip --member train.csv --every 10
+#   python -m src.pipeline --profile small --with-optional
+#
+# На выборке проверяют пайплайн, модели и гиперпараметры; полный датасет запускают уже с
+# проверенной конфигурацией (профиль local или datasphere).
+
+storage:
+  backend: local
+  root: data_small
+
+results_dir: results_small        # результаты отладочного прогона не смешиваются с отчётными
+
+ingestion:
+  file: train.csv                  # выборка лежит в raw/ обычным CSV, распаковывать нечего
+
+spark:
+  master: local[4]
+  driver_memory: 4g
+  # Задача сортирует shuffle-партицию в памяти, поэтому партиция должна быть небольшой. При 16 партициях
+  # на 18,5 млн строк четыре параллельные задачи window-сортировки заняли весь пул Spark (~2 ГБ) и
+  # переполнили кучу; при 128 партициях на задачу приходится ~150 тысяч строк (≈50 МБ)
+  shuffle_partitions: 128
+  ui: false
+  auto_broadcast_threshold: 128MB
+  max_result_size: 1g
+
+etl:
+  write_partitions: 48             # по одной партиции click_date/hour
+  compression_benchmark:
+    sample_rows: 1000000           # сравнение кодеков на 1 млн строк (в полном прогоне — 5 млн)
+
+lgbm:
+  params:
+    num_threads: 4
+
+baseline:
+  sample_fraction: 0.1
+  predict_sample_rows: 500000
+
+evaluate:
+  max_rows: 3000000
+  curve_rows: 1000000
+
+clickhouse:
+  enabled: false

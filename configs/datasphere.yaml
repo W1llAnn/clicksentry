@@ -1,0 +1,24 @@
+# Профиль Yandex Cloud: Yandex DataSphere (один узел) + Object Storage + Managed ClickHouse.
+#
+#   python -m src.pipeline --profile datasphere --steps all
+#
+# Значения ключей в этом файле не хранятся — только имена переменных окружения проекта
+# (DataSphere → Secrets) или файла .env: см. .env.example.
+
+storage:
+  backend: s3
+  root: s3a://${YC_BUCKET_NAME}     # имя бакета — переменной окружения YC_BUCKET_NAME
+  s3:
+    endpoint: https://storage.yandexcloud.net
+    region: ru-central1
+    access_key_env: YC_ACCESS_KEY_ID
+    secret_key_env: YC_SECRET_ACCESS_KEY
+
+spark:
+  master: local[*]          # в DataSphere — один узел вычислений (local[*]); для кластера: spark://master:7077
+  driver_memory: 8g         # подберите под конфигурацию узла (16 ГБ → 8g, 32 ГБ → 16g)
+  ui: false                 # в Spark UI видны параметры сессии, включая ключи доступа — в облаке выключаем
+
+clickhouse:
+  enabled: true             # Managed ClickHouse: CH_HOST, CH_PORT, CH_USER, CH_PASSWORD — в Secrets
+  database: clicksentry
