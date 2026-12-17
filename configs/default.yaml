@@ -1,0 +1,174 @@
+# Базовая конфигурация пайплайна ClickSentry.
+#
+# Профиль (configs/local.yaml, configs/datasphere.yaml) переопределяет отдельные ключи,
+# ключи из CLI (--set a.b.c=value) ложатся поверх профиля.
+# Секреты здесь не хранятся никогда: они читаются из переменных окружения (см. .env.example).
+
+project:
+  name: clicksentry
+  seed: 42
+
+# ----------------------------------------------------------------------------- хранение
+storage:
+  backend: local                    # local | s3
+  root: data                        # local: каталог относительно корня репозитория; s3: s3a://<bucket>
+  s3:
+    endpoint: https://storage.yandexcloud.net
+    region: ru-central1
+    access_key_env: YC_ACCESS_KEY_ID       # имена переменных окружения с ключами (не сами ключи!)
+    secret_key_env: YC_SECRET_ACCESS_KEY
+    jars: []                        # пусто → hadoop-aws + aws-java-sdk под версию Hadoop из pyspark
+  zones:
+    raw: raw                        # исходные файлы с Kaggle (immutable)
+    bronze: processed/bronze        # CSV → Parquet «как есть»
+    clicks: processed/clicks        # очищенные и дедуплицированные клики
+    features: features              # датасет признаков
+    marts: marts                    # витрины: Parquet-стейджинг перед загрузкой в ClickHouse
+    models: models                  # артефакты моделей
+
+results_dir: results                # метрики, замеры и картинки для отчёта (лежат в репозитории)
+
+ingestion:
+  competition: talkingdata-adtracking-fraud-detection
+  file: train.csv.zip               # имя файла в зоне raw
+  kaggle_file: train.csv            # имя файла на Kaggle: большие файлы сервер отдаёт в zip (скачается train.csv.zip).
+                                    # Если архив скачан вручную кнопкой «Download all», положите его в raw/ и запишите
+                                    # его имя в file (внутри тот же train.csv); без kaggle_file качается весь архив
+  inner_file: train.csv             # как называется CSV внутри архива
+  work_dir: data/work               # локальный scratch: сюда распаковывается CSV перед чтением в Spark
+  keep_extracted_csv: false         # false → после to_parquet распакованный CSV удаляется (экономит диск)
+
+# ----------------------------------------------------------------------------- Spark
+spark:
+  master: local[*]                  # один узел вычислений; для кластера — spark://master:7077
+  app_name: ClickSentry
+  driver_memory: 8g
+  # Начальное число shuffle-партиций. AQE объединяет мелкие партиции до advisory_partition_size, но не делит
+  # крупные — поэтому они должны начинаться мелкими: задача сортирует партицию в памяти целиком (в шаге признаков
+  # две сортировки работают одновременно)
+  shuffle_partitions: 2048
+  # Целевой размер партиции на чтении после AQE (по умолчанию 64m). 64 МБ узких строк — это ≈700 тысяч строк
+  # на задачу, и шесть таких задач заняли весь пул памяти исполнения. AQE уважает этот размер, только когда
+  # выключен coalescePartitions.parallelismFirst (см. src/spark.py)
+  advisory_partition_size: 16m
+  ui: true                          # Spark UI на порту 4040 (в облаке лучше выключать — в нём видны конфиги)
+  auto_broadcast_threshold: 512MB   # справочники-агрегаты транслируются без shuffle основной таблицы
+  max_result_size: 4g
+  timezone: UTC
+  # Страница памяти Tungsten. Без этого ключа Spark считает её по ядрам и памяти (при куче 8 ГБ выходит 32–64 МБ),
+  # а каждый буфер окна, broadcast-join и хэш-карта занимают страницу целиком: на полном датасете буферы окна
+  # на задачу израсходовали весь пул исполнения. Страница 8 МБ стоит лишь небольшим числом страниц
+  page_size: 8m
+  ivy_dir: data/work/ivy            # кеш зависимостей для S3 (hadoop-aws + AWS SDK, ≈1 ГБ): скачиваются один раз
+  # Размер региона сборщика мусора G1. Без флага JVM выбирает его по куче (при 10 ГБ — 2–4 МБ), и страница
+  # Tungsten 8 МБ становится «огромным» объектом: такие объекты G1 не перемещает при сборке, куча
+  # фрагментируется, и выделение очередной страницы заканчивается Java heap space. Регион 32 МБ делает
+  # страницу обычным объектом
+  extra:
+    spark.driver.extraJavaOptions: "-XX:G1HeapRegionSize=32m"   # любые другие spark.* параметры — сюда же
+
+# ----------------------------------------------------------------------------- ETL
+etl:
+  compression: snappy
+  write_partitions: 96
+  cache: true                       # persist(MEMORY_AND_DISK) для переиспользуемых DataFrame
+  cache_level: MEMORY_AND_DISK
+  max_bad_rows_ratio: 0.01          # >1 % битых строк в источнике → остановка пайплайна
+  dedup_keys: [ip, app, device, os, channel, click_time]
+  compression_benchmark:
+    enabled: false                  # отдельный шаг bench_compression
+    sample_rows: 5000000
+    codecs: [none, snappy, gzip, zstd]
+
+# ----------------------------------------------------------------------------- признаки
+features:
+  approx_rsd: 0.01                  # погрешность approx_count_distinct
+  te_smoothing: 100                 # m в сглаживании target encoding
+  te_keys: [app, channel, device, os]
+  te_pairs: [[app, channel]]
+  compression: zstd
+  window_seconds: [60, 600]         # счётчики кликов IP за последние N секунд
+
+# ----------------------------------------------------------------------------- разбиение и модели
+# Данные упорядочены по времени и разделены на непересекающиеся периоды — модель всегда
+# предсказывает «будущее» относительно того, на чём училась. Последние сутки делятся по часам:
+# их начало — отложенный тест, остаток — «новые данные», которые как будто пришли уже после
+# обучения базовой модели (имитация эксплуатации модели). Границы считает src/training/split.py.
+#
+#   train      все сутки до valid                         обучение базовой модели
+#   valid      split.valid_days суток                     early stopping и подбор параметров
+#   test       первые split.test_hours часов последних суток        финальная проверка базовой модели
+#   new_fit    следующие split.new_fit_hours часов        «новые данные»: дотюнинг модели
+#   new_stop   следующие split.new_stop_hours часов       early stopping при дотюнинге
+#   new_check  остаток последних суток                    проверка качества после дотюнинга
+split:
+  valid_days: 1                     # суток между обучением и тестом
+  test_hours: 6                     # первые часы последних суток — тест
+  new_fit_hours: 2                  # часы «новых данных» на дотюнинг
+  new_stop_hours: 1                 # часы «новых данных» на early stopping при дотюнинге
+
+baseline:
+  max_iter: 10
+  # L2 обязательна: без неё логрегрессия переобучается на редких значениях ip/app в hashing-признаках
+  # (на синтетике ROC-AUC падал до 0.47, с регуляризацией — 0.92)
+  reg_param: 0.01
+  hash_features: 262144             # 2^18 бакетов для ip/app/device/os/channel
+  sample_fraction: 0.1               # детерминированная доля train-периода; 1.0 — все строки (нужен узел с 32+ ГБ)
+  cache: true                        # кеш векторов между итерациями L-BFGS
+  predict_sample_rows: 2000000       # сколько строк теста и «новых данных» попадает в витрину предсказаний
+
+lgbm:
+  neg_ratio: 20.0                   # negative sampling: на 1 позитив neg_ratio негативов; null → все строки
+  num_boost_round: 1000
+  early_stopping: 50
+  eval_sample_rows: 10000000        # подвыборка валидации для early stopping; null → вся
+  params:
+    objective: binary
+    metric: auc
+    learning_rate: 0.1
+    num_leaves: 63
+    feature_fraction: 0.8
+    bagging_fraction: 0.8
+    bagging_freq: 1
+    min_data_in_leaf: 100
+    max_bin: 255
+    verbose: -1
+  sweep:                            # python -m src.training.sweep: конфигурации поверх params, по одному изменению от базовой.
+    - {num_leaves: 31}              # Подбор — только на выборке (профиль small) и только по валидации; лучшую
+    - {num_leaves: 127}             # конфигурацию переносят в params перед полным прогоном
+    - {min_data_in_leaf: 50}
+    - {min_data_in_leaf: 300}
+    - {feature_fraction: 0.6}
+    - {learning_rate: 0.05}
+
+finetune:                           # шаг finetune_lgbm: дотюнинг базовой модели на «новых данных»
+  num_boost_round: 60               # максимум дополнительных деревьев
+  early_stopping: 10                # по new_stop; new_check в выборе числа деревьев не участвует
+  min_auc_gain: 0.002               # дотюненная модель заменяет базовую, только если ROC-AUC на new_check вырос
+                                    # минимум на эту величину: меньший прирост — в пределах шума выборки
+  params:                           # поверх lgbm.params: новые данные — маленькими шагами
+    learning_rate: 0.03
+    min_data_in_leaf: 50
+
+evaluate:
+  max_rows: 10000000                # строк на все периоды теста и «новых данных» вместе и отдельно на валидацию
+                                    # (детерминированная подвыборка по бакету row_id); null → все
+  curve_rows: 2000000               # строк для кривых ROC/PR и графиков
+  cut_shares: [0.05, 0.10, 0.20, 0.30, 0.50]   # доли трафика, отсекаемые как фрод (business-метрики)
+
+clickhouse:
+  enabled: true                     # false → витрины только считаются и складываются в Parquet
+  host_env: CH_HOST
+  port_env: CH_PORT
+  user_env: CH_USER
+  password_env: CH_PASSWORD
+  database: clicksentry
+  secure: true                      # HTTPS (порт 8443)
+  marts:
+    hourly: mart_hourly_clicks
+    channel: mart_channel_rate
+    device_os: mart_device_os
+    top_ip: mart_top_ip
+    funnel: mart_hour_funnel
+    predictions: mart_predictions
+  top_ip_n: 1000

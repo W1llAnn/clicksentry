@@ -1,0 +1,4 @@
+# Текстовые файлы хранятся и извлекаются с LF независимо от core.autocrlf:
+# скрипты .sh запускаются из Git Bash и внутри Linux-контейнера, где CRLF их ломает
+* text=auto eol=lf
+*.png binary

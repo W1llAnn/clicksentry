@@ -1,20 +1,33 @@
 # --- секреты ---
 .env
+.env.*
+!.env.example
 
-# --- данные и артефакты ---
+# --- данные и артефакты (лежат в хранилище: локальный data/ или Object Storage) ---
 data/
+data_small/
+results_small/
 artifacts/
 *.parquet
 *.csv
 *.csv.gz
 *.zip
+*.partial
+!results/feature_importance.csv
+!results/experiments.csv
 
 # --- python ---
 __pycache__/
 *.py[cod]
 .venv/
 venv/
+.pytest_cache/
+.mypy_cache/
 .ipynb_checkpoints/
+
+# --- Spark ---
+spark-warehouse/
+.tools/
 
 # --- IDE / OS ---
 .idea/

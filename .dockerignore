@@ -1,0 +1,7 @@
+# Контекст сборки docker/dev: в образ нужен только requirements.txt
+.git
+.venv
+data
+results
+__pycache__
+*.pyc
