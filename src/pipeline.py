@@ -25,6 +25,17 @@ class Step:
 
 STEPS: list[Step] = [
     Step("ingest_kaggle", "src.ingestion.kaggle", "run_ingest", (), "Kaggle → зона raw"),
+    Step("validate_schema", "src.etl.validate", "run_validate", ("ingest_kaggle",), "заголовок, схема, качество источника"),
+    Step("to_parquet", "src.etl.clean", "run_to_parquet", ("validate_schema",), "CSV → Parquet, партиции click_date/hour"),
+    Step(
+        "bench_compression",
+        "src.etl.compression_benchmark",
+        "run_bench_compression",
+        ("to_parquet",),
+        "сравнение кодеков Parquet",
+        optional=True,
+    ),
+    Step("clean_dedup", "src.etl.clean", "run_clean", ("to_parquet",), "чистка и дедупликация"),
 ]
 
 STEPS_BY_NAME = {step.name: step for step in STEPS}
