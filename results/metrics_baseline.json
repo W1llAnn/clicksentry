@@ -1,0 +1,29 @@
+{
+  "algorithm": "LogisticRegression (Spark MLlib, L-BFGS)",
+  "pipeline_stages": [
+    "FeatureHasher",
+    "SQLTransformer",
+    "VectorAssembler",
+    "StandardScaler",
+    "VectorAssembler",
+    "LogisticRegression"
+  ],
+  "train_rows": 6764813,
+  "train_sample_fraction": 0.1,
+  "valid_rows": 61639211,
+  "eval_rows": 10039507,
+  "holdout_rows": 51976597,
+  "holdout_sampled": true,
+  "n_features": 38,
+  "hash_features": 262144,
+  "max_iter": 10,
+  "reg_param": 0.01,
+  "coefficients_total": 262177,
+  "coefficients_nonzero": "85776",
+  "auc_roc": 0.957669,
+  "auc_pr": 0.452034,
+  "train_sec": 77.6,
+  "transform_sec": 373.5,
+  "holdout_sec": 309.9,
+  "model_path": "models/baseline/spark_pipeline"
+}

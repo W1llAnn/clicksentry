@@ -1,0 +1,97 @@
+{
+  "algorithm": "LightGBM (GBDT, leaf-wise)",
+  "params": {
+    "objective": "binary",
+    "metric": "auc",
+    "verbosity": -1,
+    "num_threads": 12,
+    "learning_rate": 0.1,
+    "num_leaves": 63,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "min_data_in_leaf": 100,
+    "max_bin": 255,
+    "verbose": -1
+  },
+  "train_rows": 3553640,
+  "train_positives": 169348,
+  "train_negatives": 67489639,
+  "negative_fraction": 0.05018488837968151,
+  "neg_ratio": 20.0,
+  "n_features": 38,
+  "categorical_features": [
+    "app",
+    "device",
+    "os",
+    "channel"
+  ],
+  "num_boost_round": 1000,
+  "best_iteration": 143,
+  "valid_auc_early_stopping": 0.9766004267295998,
+  "eval_rows": 10039507,
+  "eval_sampled": true,
+  "holdout_rows": 10032540,
+  "holdout_sampled": true,
+  "holdout_sec": 44.4,
+  "split": {
+    "train": {
+      "start": null,
+      "end": "2017-11-08 00:00",
+      "role": "обучение",
+      "rows": 67658987,
+      "positives": 169348
+    },
+    "valid": {
+      "start": "2017-11-08 00:00",
+      "end": "2017-11-09 00:00",
+      "role": "валидация",
+      "rows": 61639211,
+      "positives": 153293
+    },
+    "test": {
+      "start": "2017-11-09 00:00",
+      "end": "2017-11-09 06:00",
+      "role": "тест",
+      "rows": 20096157,
+      "positives": 51509
+    },
+    "new_fit": {
+      "start": "2017-11-09 06:00",
+      "end": "2017-11-09 08:00",
+      "role": "новые данные: дотюнинг",
+      "rows": 6620355,
+      "positives": 18457
+    },
+    "new_stop": {
+      "start": "2017-11-09 08:00",
+      "end": "2017-11-09 09:00",
+      "role": "новые данные: early stopping",
+      "rows": 2756131,
+      "positives": 8614
+    },
+    "new_check": {
+      "start": "2017-11-09 09:00",
+      "end": "2017-11-09 17:00",
+      "role": "новые данные: проверка",
+      "rows": 22503954,
+      "positives": 55371
+    }
+  },
+  "data_prep_sec": 10.3,
+  "train_sec": 305.2,
+  "predict_sec": 28.0,
+  "top_features": [
+    "te_app_channel",
+    "channel",
+    "app",
+    "n_app",
+    "te_app",
+    "n_ip",
+    "delta_next_ip",
+    "nuniq_app_per_ip",
+    "nuniq_channel_per_ip",
+    "os"
+  ],
+  "model_path": "models/lgbm/model.txt"
+}

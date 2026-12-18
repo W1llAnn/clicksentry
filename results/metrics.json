@@ -1,0 +1,1053 @@
+{
+  "eval_period": "test",
+  "eval_rows": 3878722,
+  "eval_positives": 10065,
+  "eval_positive_rate": 0.002595,
+  "split": {
+    "train": {
+      "start": null,
+      "end": "2017-11-08 00:00",
+      "role": "обучение",
+      "rows": 67658987,
+      "positives": 169348
+    },
+    "valid": {
+      "start": "2017-11-08 00:00",
+      "end": "2017-11-09 00:00",
+      "role": "валидация",
+      "rows": 61639211,
+      "positives": 153293
+    },
+    "test": {
+      "start": "2017-11-09 00:00",
+      "end": "2017-11-09 06:00",
+      "role": "тест",
+      "rows": 20096157,
+      "positives": 51509
+    },
+    "new_fit": {
+      "start": "2017-11-09 06:00",
+      "end": "2017-11-09 08:00",
+      "role": "новые данные: дотюнинг",
+      "rows": 6620355,
+      "positives": 18457
+    },
+    "new_stop": {
+      "start": "2017-11-09 08:00",
+      "end": "2017-11-09 09:00",
+      "role": "новые данные: early stopping",
+      "rows": 2756131,
+      "positives": 8614
+    },
+    "new_check": {
+      "start": "2017-11-09 09:00",
+      "end": "2017-11-09 17:00",
+      "role": "новые данные: проверка",
+      "rows": 22503954,
+      "positives": 55371
+    }
+  },
+  "models": {
+    "baseline": {
+      "roc_auc": 0.9490941445086035,
+      "pr_auc": 0.4457928144852036,
+      "logloss": 0.009382391481440298,
+      "brier_score": 0.0018211465669123804,
+      "mean_score": 0.003237797873176439,
+      "positive_rate": 0.0025949268857113246,
+      "at_0_5": {
+        "threshold": 0.5,
+        "tp": 2628,
+        "fp": 1024,
+        "fn": 7437,
+        "tn": 3867633,
+        "precision": 0.719606,
+        "recall": 0.261103,
+        "f1": 0.383174
+      },
+      "best_f1": {
+        "threshold": 0.2359194802064145,
+        "f1": 0.48079046788724206
+      },
+      "fraud_cut": {
+        "cut_share": 0.2,
+        "cut_rows": 775744,
+        "score_threshold": 0.0012921205751262876,
+        "removed_clean": 775647,
+        "lost_downloads": 97,
+        "kept_useless": 3093010,
+        "kept_downloads": 9968,
+        "downloads_lost_share": 0.009637,
+        "removed_precision": 0.999875,
+        "traffic_cleaned_share": 0.200495
+      }
+    },
+    "lgbm": {
+      "roc_auc": 0.9707497869594797,
+      "pr_auc": 0.6771653769306805,
+      "logloss": 0.0063816364579147205,
+      "brier_score": 0.0012485278034219615,
+      "mean_score": 0.0026356876814578804,
+      "positive_rate": 0.0025949268857113246,
+      "at_0_5": {
+        "threshold": 0.5,
+        "tp": 5387,
+        "fp": 904,
+        "fn": 4678,
+        "tn": 3867753,
+        "precision": 0.856303,
+        "recall": 0.535221,
+        "f1": 0.658719
+      },
+      "best_f1": {
+        "threshold": 0.3120501935482025,
+        "f1": 0.6662112932604736
+      },
+      "fraud_cut": {
+        "cut_share": 0.2,
+        "cut_rows": 775744,
+        "score_threshold": 7.222747808555141e-05,
+        "removed_clean": 775708,
+        "lost_downloads": 36,
+        "kept_useless": 3092949,
+        "kept_downloads": 10029,
+        "downloads_lost_share": 0.003577,
+        "removed_precision": 0.999954,
+        "traffic_cleaned_share": 0.200511
+      }
+    }
+  },
+  "business_cut": {
+    "baseline": [
+      {
+        "cut_share": 0.05,
+        "cut_rows": 193936,
+        "score_threshold": 0.001135250580194147,
+        "downloads_lost": 38,
+        "downloads_lost_share": 0.003775,
+        "downloads_kept_share": 0.996225
+      },
+      {
+        "cut_share": 0.1,
+        "cut_rows": 387872,
+        "score_threshold": 0.0012068868817146639,
+        "downloads_lost": 53,
+        "downloads_lost_share": 0.005266,
+        "downloads_kept_share": 0.994734
+      },
+      {
+        "cut_share": 0.2,
+        "cut_rows": 775744,
+        "score_threshold": 0.0012921205751262876,
+        "downloads_lost": 97,
+        "downloads_lost_share": 0.009637,
+        "downloads_kept_share": 0.990363
+      },
+      {
+        "cut_share": 0.3,
+        "cut_rows": 1163617,
+        "score_threshold": 0.0013595042020011494,
+        "downloads_lost": 155,
+        "downloads_lost_share": 0.0154,
+        "downloads_kept_share": 0.9846
+      },
+      {
+        "cut_share": 0.5,
+        "cut_rows": 1939361,
+        "score_threshold": 0.0014930482176698234,
+        "downloads_lost": 315,
+        "downloads_lost_share": 0.031297,
+        "downloads_kept_share": 0.968703
+      }
+    ],
+    "lgbm": [
+      {
+        "cut_share": 0.05,
+        "cut_rows": 193936,
+        "score_threshold": 2.555285391281359e-05,
+        "downloads_lost": 2,
+        "downloads_lost_share": 0.000199,
+        "downloads_kept_share": 0.999801
+      },
+      {
+        "cut_share": 0.1,
+        "cut_rows": 387872,
+        "score_threshold": 4.0489889215677977e-05,
+        "downloads_lost": 10,
+        "downloads_lost_share": 0.000994,
+        "downloads_kept_share": 0.999006
+      },
+      {
+        "cut_share": 0.2,
+        "cut_rows": 775744,
+        "score_threshold": 7.222747808555141e-05,
+        "downloads_lost": 36,
+        "downloads_lost_share": 0.003577,
+        "downloads_kept_share": 0.996423
+      },
+      {
+        "cut_share": 0.3,
+        "cut_rows": 1163617,
+        "score_threshold": 9.864704043138772e-05,
+        "downloads_lost": 61,
+        "downloads_lost_share": 0.006061,
+        "downloads_kept_share": 0.993939
+      },
+      {
+        "cut_share": 0.5,
+        "cut_rows": 1939361,
+        "score_threshold": 0.00016417560982517898,
+        "downloads_lost": 143,
+        "downloads_lost_share": 0.014208,
+        "downloads_kept_share": 0.985792
+      }
+    ]
+  },
+  "periods": {
+    "valid": {
+      "rows": 10039507,
+      "positives": 25215,
+      "positive_rate": 0.002512,
+      "mean_score": {
+        "baseline": 0.003476391463979577,
+        "lgbm": 0.0025444681390565877
+      },
+      "psi_vs_test": {
+        "baseline": 0.03845087802479248,
+        "lgbm": 0.047229493281749434
+      },
+      "models": {
+        "baseline": {
+          "roc_auc": 0.9572814498222689,
+          "pr_auc": 0.4840932743894265,
+          "logloss": 0.008571265601030456,
+          "brier_score": 0.0016844990925591237,
+          "mean_score": 0.003476391463979577,
+          "positive_rate": 0.0025115775107283655,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 7471,
+            "fp": 2953,
+            "fn": 17744,
+            "tn": 10011339,
+            "precision": 0.716711,
+            "recall": 0.296292,
+            "f1": 0.41926
+          },
+          "best_f1": {
+            "threshold": 0.2530380043363172,
+            "f1": 0.5093607766642004
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 2007901,
+            "score_threshold": 0.0013434103254600371,
+            "removed_clean": 2007675,
+            "lost_downloads": 226,
+            "kept_useless": 8006617,
+            "kept_downloads": 24989,
+            "downloads_lost_share": 0.008963,
+            "removed_precision": 0.999887,
+            "traffic_cleaned_share": 0.200481
+          }
+        },
+        "lgbm": {
+          "roc_auc": 0.9766660156308371,
+          "pr_auc": 0.716568426316605,
+          "logloss": 0.005533742377156928,
+          "brier_score": 0.0011152252290265762,
+          "mean_score": 0.0025444681390565877,
+          "positive_rate": 0.0025115775107283655,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 14457,
+            "fp": 2202,
+            "fn": 10758,
+            "tn": 10012090,
+            "precision": 0.867819,
+            "recall": 0.573349,
+            "f1": 0.6905
+          },
+          "best_f1": {
+            "threshold": 0.3998795747756958,
+            "f1": 0.695113241020206
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 2007901,
+            "score_threshold": 5.2212020818842575e-05,
+            "removed_clean": 2007842,
+            "lost_downloads": 59,
+            "kept_useless": 8006450,
+            "kept_downloads": 25156,
+            "downloads_lost_share": 0.00234,
+            "removed_precision": 0.999971,
+            "traffic_cleaned_share": 0.200498
+          }
+        }
+      },
+      "business_cut": {
+        "baseline": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 501975,
+            "score_threshold": 0.001179887205667307,
+            "downloads_lost": 71,
+            "downloads_lost_share": 0.002816,
+            "downloads_kept_share": 0.997184
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 1003951,
+            "score_threshold": 0.0012546607770722584,
+            "downloads_lost": 112,
+            "downloads_lost_share": 0.004442,
+            "downloads_kept_share": 0.995558
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 2007901,
+            "score_threshold": 0.0013434103254600371,
+            "downloads_lost": 226,
+            "downloads_lost_share": 0.008963,
+            "downloads_kept_share": 0.991037
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 3011852,
+            "score_threshold": 0.001412137194402141,
+            "downloads_lost": 342,
+            "downloads_lost_share": 0.013563,
+            "downloads_kept_share": 0.986437
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 5019754,
+            "score_threshold": 0.0015453913093258498,
+            "downloads_lost": 734,
+            "downloads_lost_share": 0.02911,
+            "downloads_kept_share": 0.97089
+          }
+        ],
+        "lgbm": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 501975,
+            "score_threshold": 1.8808266759151593e-05,
+            "downloads_lost": 3,
+            "downloads_lost_share": 0.000119,
+            "downloads_kept_share": 0.999881
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 1003951,
+            "score_threshold": 2.955727541120723e-05,
+            "downloads_lost": 12,
+            "downloads_lost_share": 0.000476,
+            "downloads_kept_share": 0.999524
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 2007901,
+            "score_threshold": 5.2212020818842575e-05,
+            "downloads_lost": 59,
+            "downloads_lost_share": 0.00234,
+            "downloads_kept_share": 0.99766
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 3011852,
+            "score_threshold": 7.617687515448779e-05,
+            "downloads_lost": 122,
+            "downloads_lost_share": 0.004838,
+            "downloads_kept_share": 0.995162
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 5019754,
+            "score_threshold": 0.00013666196900885552,
+            "downloads_lost": 315,
+            "downloads_lost_share": 0.012493,
+            "downloads_kept_share": 0.987507
+          }
+        ]
+      }
+    },
+    "test": {
+      "rows": 3878722,
+      "positives": 10065,
+      "positive_rate": 0.002595,
+      "mean_score": {
+        "baseline": 0.003237797873176439,
+        "lgbm": 0.0026356876814578804
+      },
+      "psi_vs_test": {
+        "baseline": 0.0,
+        "lgbm": 0.0
+      },
+      "models": {
+        "baseline": {
+          "roc_auc": 0.9490941445086035,
+          "pr_auc": 0.4457928144852036,
+          "logloss": 0.009382391481440298,
+          "brier_score": 0.0018211465669123804,
+          "mean_score": 0.003237797873176439,
+          "positive_rate": 0.0025949268857113246,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 2628,
+            "fp": 1024,
+            "fn": 7437,
+            "tn": 3867633,
+            "precision": 0.719606,
+            "recall": 0.261103,
+            "f1": 0.383174
+          },
+          "best_f1": {
+            "threshold": 0.2359194802064145,
+            "f1": 0.48079046788724206
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 775744,
+            "score_threshold": 0.0012921205751262876,
+            "removed_clean": 775647,
+            "lost_downloads": 97,
+            "kept_useless": 3093010,
+            "kept_downloads": 9968,
+            "downloads_lost_share": 0.009637,
+            "removed_precision": 0.999875,
+            "traffic_cleaned_share": 0.200495
+          }
+        },
+        "lgbm": {
+          "roc_auc": 0.9707497869594797,
+          "pr_auc": 0.6771653769306805,
+          "logloss": 0.0063816364579147205,
+          "brier_score": 0.0012485278034219615,
+          "mean_score": 0.0026356876814578804,
+          "positive_rate": 0.0025949268857113246,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 5387,
+            "fp": 904,
+            "fn": 4678,
+            "tn": 3867753,
+            "precision": 0.856303,
+            "recall": 0.535221,
+            "f1": 0.658719
+          },
+          "best_f1": {
+            "threshold": 0.3120501935482025,
+            "f1": 0.6662112932604736
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 775744,
+            "score_threshold": 7.222747808555141e-05,
+            "removed_clean": 775708,
+            "lost_downloads": 36,
+            "kept_useless": 3092949,
+            "kept_downloads": 10029,
+            "downloads_lost_share": 0.003577,
+            "removed_precision": 0.999954,
+            "traffic_cleaned_share": 0.200511
+          }
+        }
+      },
+      "business_cut": {
+        "baseline": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 193936,
+            "score_threshold": 0.001135250580194147,
+            "downloads_lost": 38,
+            "downloads_lost_share": 0.003775,
+            "downloads_kept_share": 0.996225
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 387872,
+            "score_threshold": 0.0012068868817146639,
+            "downloads_lost": 53,
+            "downloads_lost_share": 0.005266,
+            "downloads_kept_share": 0.994734
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 775744,
+            "score_threshold": 0.0012921205751262876,
+            "downloads_lost": 97,
+            "downloads_lost_share": 0.009637,
+            "downloads_kept_share": 0.990363
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 1163617,
+            "score_threshold": 0.0013595042020011494,
+            "downloads_lost": 155,
+            "downloads_lost_share": 0.0154,
+            "downloads_kept_share": 0.9846
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 1939361,
+            "score_threshold": 0.0014930482176698234,
+            "downloads_lost": 315,
+            "downloads_lost_share": 0.031297,
+            "downloads_kept_share": 0.968703
+          }
+        ],
+        "lgbm": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 193936,
+            "score_threshold": 2.555285391281359e-05,
+            "downloads_lost": 2,
+            "downloads_lost_share": 0.000199,
+            "downloads_kept_share": 0.999801
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 387872,
+            "score_threshold": 4.0489889215677977e-05,
+            "downloads_lost": 10,
+            "downloads_lost_share": 0.000994,
+            "downloads_kept_share": 0.999006
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 775744,
+            "score_threshold": 7.222747808555141e-05,
+            "downloads_lost": 36,
+            "downloads_lost_share": 0.003577,
+            "downloads_kept_share": 0.996423
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 1163617,
+            "score_threshold": 9.864704043138772e-05,
+            "downloads_lost": 61,
+            "downloads_lost_share": 0.006061,
+            "downloads_kept_share": 0.993939
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 1939361,
+            "score_threshold": 0.00016417560982517898,
+            "downloads_lost": 143,
+            "downloads_lost_share": 0.014208,
+            "downloads_kept_share": 0.985792
+          }
+        ]
+      }
+    },
+    "new_fit": {
+      "rows": 1277810,
+      "positives": 3534,
+      "positive_rate": 0.002766,
+      "mean_score": {
+        "baseline": 0.003538088011450554,
+        "lgbm": 0.003086301003367509
+      },
+      "psi_vs_test": {
+        "baseline": 0.007197559834606118,
+        "lgbm": 0.032715589921406434
+      },
+      "models": {
+        "baseline": {
+          "roc_auc": 0.9424315908312985,
+          "pr_auc": 0.4438783869721312,
+          "logloss": 0.010038185809170047,
+          "brier_score": 0.0019457356461085363,
+          "mean_score": 0.003538088011450554,
+          "positive_rate": 0.00276566938746762,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 864,
+            "fp": 250,
+            "fn": 2670,
+            "tn": 1274026,
+            "precision": 0.775583,
+            "recall": 0.244482,
+            "f1": 0.371773
+          },
+          "best_f1": {
+            "threshold": 0.25914431172597885,
+            "f1": 0.46687587168758715
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 255562,
+            "score_threshold": 0.0012813787225630646,
+            "removed_clean": 255521,
+            "lost_downloads": 41,
+            "kept_useless": 1018755,
+            "kept_downloads": 3493,
+            "downloads_lost_share": 0.011602,
+            "removed_precision": 0.99984,
+            "traffic_cleaned_share": 0.200522
+          }
+        },
+        "lgbm": {
+          "roc_auc": 0.9659502888165764,
+          "pr_auc": 0.6669386268138218,
+          "logloss": 0.007107380253689532,
+          "brier_score": 0.0013467919681023107,
+          "mean_score": 0.003086301003367509,
+          "positive_rate": 0.00276566938746762,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 1853,
+            "fp": 247,
+            "fn": 1681,
+            "tn": 1274029,
+            "precision": 0.882381,
+            "recall": 0.524335,
+            "f1": 0.657792
+          },
+          "best_f1": {
+            "threshold": 0.4062371850013733,
+            "f1": 0.6670073241355816
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 255562,
+            "score_threshold": 8.282448106911033e-05,
+            "removed_clean": 255558,
+            "lost_downloads": 4,
+            "kept_useless": 1018718,
+            "kept_downloads": 3530,
+            "downloads_lost_share": 0.001132,
+            "removed_precision": 0.999984,
+            "traffic_cleaned_share": 0.200552
+          }
+        }
+      },
+      "business_cut": {
+        "baseline": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 63890,
+            "score_threshold": 0.00112039469093006,
+            "downloads_lost": 13,
+            "downloads_lost_share": 0.003679,
+            "downloads_kept_share": 0.996321
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 127781,
+            "score_threshold": 0.0011936143542600197,
+            "downloads_lost": 25,
+            "downloads_lost_share": 0.007074,
+            "downloads_kept_share": 0.992926
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 255562,
+            "score_threshold": 0.0012813787225630646,
+            "downloads_lost": 41,
+            "downloads_lost_share": 0.011602,
+            "downloads_kept_share": 0.988398
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 383343,
+            "score_threshold": 0.001351678767190223,
+            "downloads_lost": 66,
+            "downloads_lost_share": 0.018676,
+            "downloads_kept_share": 0.981324
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 638905,
+            "score_threshold": 0.0014953071943426544,
+            "downloads_lost": 133,
+            "downloads_lost_share": 0.037634,
+            "downloads_kept_share": 0.962366
+          }
+        ],
+        "lgbm": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 63890,
+            "score_threshold": 2.674629467946943e-05,
+            "downloads_lost": 0,
+            "downloads_lost_share": 0.0,
+            "downloads_kept_share": 1.0
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 127781,
+            "score_threshold": 4.373236151877791e-05,
+            "downloads_lost": 0,
+            "downloads_lost_share": 0.0,
+            "downloads_kept_share": 1.0
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 255562,
+            "score_threshold": 8.282448106911033e-05,
+            "downloads_lost": 4,
+            "downloads_lost_share": 0.001132,
+            "downloads_kept_share": 0.998868
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 383343,
+            "score_threshold": 0.00011922118574148044,
+            "downloads_lost": 22,
+            "downloads_lost_share": 0.006225,
+            "downloads_kept_share": 0.993775
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 638905,
+            "score_threshold": 0.00019577000057324767,
+            "downloads_lost": 59,
+            "downloads_lost_share": 0.016695,
+            "downloads_kept_share": 0.983305
+          }
+        ]
+      }
+    },
+    "new_stop": {
+      "rows": 533111,
+      "positives": 1692,
+      "positive_rate": 0.003174,
+      "mean_score": {
+        "baseline": 0.003997329080353185,
+        "lgbm": 0.003674083910228883
+      },
+      "psi_vs_test": {
+        "baseline": 0.008602965703963607,
+        "lgbm": 0.03645681792449922
+      },
+      "models": {
+        "baseline": {
+          "roc_auc": 0.9446743765833567,
+          "pr_auc": 0.4033510988173882,
+          "logloss": 0.011528867692260912,
+          "brier_score": 0.0023490301772671417,
+          "mean_score": 0.003997329080353185,
+          "positive_rate": 0.0031738230874996014,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 302,
+            "fp": 118,
+            "fn": 1390,
+            "tn": 531301,
+            "precision": 0.719048,
+            "recall": 0.178487,
+            "f1": 0.285985
+          },
+          "best_f1": {
+            "threshold": 0.24963628326024512,
+            "f1": 0.43499477169745554
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 106622,
+            "score_threshold": 0.0012883933362118904,
+            "removed_clean": 106599,
+            "lost_downloads": 23,
+            "kept_useless": 424820,
+            "kept_downloads": 1669,
+            "downloads_lost_share": 0.013593,
+            "removed_precision": 0.999784,
+            "traffic_cleaned_share": 0.200593
+          }
+        },
+        "lgbm": {
+          "roc_auc": 0.9646205820317721,
+          "pr_auc": 0.6550212058544792,
+          "logloss": 0.008240554570137055,
+          "brier_score": 0.0016098331014898165,
+          "mean_score": 0.003674083910228883,
+          "positive_rate": 0.0031738230874996014,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 859,
+            "fp": 138,
+            "fn": 833,
+            "tn": 531281,
+            "precision": 0.861585,
+            "recall": 0.507683,
+            "f1": 0.638899
+          },
+          "best_f1": {
+            "threshold": 0.3808883726596832,
+            "f1": 0.6493506493506492
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 106622,
+            "score_threshold": 7.442822243319824e-05,
+            "removed_clean": 106620,
+            "lost_downloads": 2,
+            "kept_useless": 424799,
+            "kept_downloads": 1690,
+            "downloads_lost_share": 0.001182,
+            "removed_precision": 0.999981,
+            "traffic_cleaned_share": 0.200633
+          }
+        }
+      },
+      "business_cut": {
+        "baseline": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 26656,
+            "score_threshold": 0.0011225374903734986,
+            "downloads_lost": 5,
+            "downloads_lost_share": 0.002955,
+            "downloads_kept_share": 0.997045
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 53311,
+            "score_threshold": 0.001198540843068363,
+            "downloads_lost": 10,
+            "downloads_lost_share": 0.00591,
+            "downloads_kept_share": 0.99409
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 106622,
+            "score_threshold": 0.0012883933362118904,
+            "downloads_lost": 23,
+            "downloads_lost_share": 0.013593,
+            "downloads_kept_share": 0.986407
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 159933,
+            "score_threshold": 0.0013599737723503091,
+            "downloads_lost": 34,
+            "downloads_lost_share": 0.020095,
+            "downloads_kept_share": 0.979905
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 266556,
+            "score_threshold": 0.0015076882010310877,
+            "downloads_lost": 65,
+            "downloads_lost_share": 0.038416,
+            "downloads_kept_share": 0.961584
+          }
+        ],
+        "lgbm": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 26656,
+            "score_threshold": 2.4146540454239585e-05,
+            "downloads_lost": 0,
+            "downloads_lost_share": 0.0,
+            "downloads_kept_share": 1.0
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 53311,
+            "score_threshold": 3.9522768929600716e-05,
+            "downloads_lost": 0,
+            "downloads_lost_share": 0.0,
+            "downloads_kept_share": 1.0
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 106622,
+            "score_threshold": 7.442822243319824e-05,
+            "downloads_lost": 2,
+            "downloads_lost_share": 0.001182,
+            "downloads_kept_share": 0.998818
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 159933,
+            "score_threshold": 0.0001092685924959369,
+            "downloads_lost": 11,
+            "downloads_lost_share": 0.006501,
+            "downloads_kept_share": 0.993499
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 266556,
+            "score_threshold": 0.0001950134028447792,
+            "downloads_lost": 38,
+            "downloads_lost_share": 0.022459,
+            "downloads_kept_share": 0.977541
+          }
+        ]
+      }
+    },
+    "new_check": {
+      "rows": 4342897,
+      "positives": 10646,
+      "positive_rate": 0.002451,
+      "mean_score": {
+        "baseline": 0.003711249668375518,
+        "lgbm": 0.0027291388056566736
+      },
+      "psi_vs_test": {
+        "baseline": 0.02847666669046775,
+        "lgbm": 0.10578742671047024
+      },
+      "models": {
+        "baseline": {
+          "roc_auc": 0.9552153041463707,
+          "pr_auc": 0.3738134469210726,
+          "logloss": 0.00906488781004627,
+          "brier_score": 0.0018546895482617987,
+          "mean_score": 0.003711249668375518,
+          "positive_rate": 0.0024513590812768526,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 2028,
+            "fp": 1548,
+            "fn": 8618,
+            "tn": 4330703,
+            "precision": 0.567114,
+            "recall": 0.190494,
+            "f1": 0.285192
+          },
+          "best_f1": {
+            "threshold": 0.2676602437307153,
+            "f1": 0.44198433420365535
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 868579,
+            "score_threshold": 0.0012504055523340218,
+            "removed_clean": 868486,
+            "lost_downloads": 93,
+            "kept_useless": 3463765,
+            "kept_downloads": 10553,
+            "downloads_lost_share": 0.008736,
+            "removed_precision": 0.999893,
+            "traffic_cleaned_share": 0.20047
+          }
+        },
+        "lgbm": {
+          "roc_auc": 0.9752032445925523,
+          "pr_auc": 0.6885632116928485,
+          "logloss": 0.0058108215365983845,
+          "brier_score": 0.0011644079790787377,
+          "mean_score": 0.0027291388056566736,
+          "positive_rate": 0.0024513590812768526,
+          "at_0_5": {
+            "threshold": 0.5,
+            "tp": 5812,
+            "fp": 905,
+            "fn": 4834,
+            "tn": 4331346,
+            "precision": 0.865267,
+            "recall": 0.545933,
+            "f1": 0.66947
+          },
+          "best_f1": {
+            "threshold": 0.4180280268192291,
+            "f1": 0.6760359154536836
+          },
+          "fraud_cut": {
+            "cut_share": 0.2,
+            "cut_rows": 868579,
+            "score_threshold": 4.707120024249889e-05,
+            "removed_clean": 868568,
+            "lost_downloads": 11,
+            "kept_useless": 3463683,
+            "kept_downloads": 10635,
+            "downloads_lost_share": 0.001033,
+            "removed_precision": 0.999987,
+            "traffic_cleaned_share": 0.200489
+          }
+        }
+      },
+      "business_cut": {
+        "baseline": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 217145,
+            "score_threshold": 0.0010902811666739787,
+            "downloads_lost": 27,
+            "downloads_lost_share": 0.002536,
+            "downloads_kept_share": 0.997464
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 434290,
+            "score_threshold": 0.0011637047607658824,
+            "downloads_lost": 46,
+            "downloads_lost_share": 0.004321,
+            "downloads_kept_share": 0.995679
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 868579,
+            "score_threshold": 0.0012504055523340218,
+            "downloads_lost": 93,
+            "downloads_lost_share": 0.008736,
+            "downloads_kept_share": 0.991264
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 1302869,
+            "score_threshold": 0.0013177779167554693,
+            "downloads_lost": 148,
+            "downloads_lost_share": 0.013902,
+            "downloads_kept_share": 0.986098
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 2171448,
+            "score_threshold": 0.0014544428039212631,
+            "downloads_lost": 324,
+            "downloads_lost_share": 0.030434,
+            "downloads_kept_share": 0.969566
+          }
+        ],
+        "lgbm": [
+          {
+            "cut_share": 0.05,
+            "cut_rows": 217145,
+            "score_threshold": 1.6749023416195996e-05,
+            "downloads_lost": 1,
+            "downloads_lost_share": 9.4e-05,
+            "downloads_kept_share": 0.999906
+          },
+          {
+            "cut_share": 0.1,
+            "cut_rows": 434290,
+            "score_threshold": 2.611560012155678e-05,
+            "downloads_lost": 3,
+            "downloads_lost_share": 0.000282,
+            "downloads_kept_share": 0.999718
+          },
+          {
+            "cut_share": 0.2,
+            "cut_rows": 868579,
+            "score_threshold": 4.707120024249889e-05,
+            "downloads_lost": 11,
+            "downloads_lost_share": 0.001033,
+            "downloads_kept_share": 0.998967
+          },
+          {
+            "cut_share": 0.3,
+            "cut_rows": 1302869,
+            "score_threshold": 6.87726351316087e-05,
+            "downloads_lost": 32,
+            "downloads_lost_share": 0.003006,
+            "downloads_kept_share": 0.996994
+          },
+          {
+            "cut_share": 0.5,
+            "cut_rows": 2171448,
+            "score_threshold": 0.00013553998724091798,
+            "downloads_lost": 127,
+            "downloads_lost_share": 0.011929,
+            "downloads_kept_share": 0.988071
+          }
+        ]
+      }
+    }
+  }
+}

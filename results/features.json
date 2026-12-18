@@ -1,0 +1,344 @@
+{
+  "rows": 181274795,
+  "positives": 456592,
+  "positive_rate": 0.002519,
+  "compression": "zstd",
+  "parquet_bytes": 5199753761,
+  "files": 75,
+  "by_day": [
+    {
+      "click_date": "2017-11-06",
+      "rows": 9104039,
+      "positives": 17384
+    },
+    {
+      "click_date": "2017-11-07",
+      "rows": 58554948,
+      "positives": 151964
+    },
+    {
+      "click_date": "2017-11-08",
+      "rows": 61639211,
+      "positives": 153293
+    },
+    {
+      "click_date": "2017-11-09",
+      "rows": 51976597,
+      "positives": 133951
+    }
+  ],
+  "n_model_features": 38,
+  "features": {
+    "hour": {
+      "group": "time",
+      "description": "час клика (партиция)",
+      "null_share": 0.0,
+      "mean": 9.3028,
+      "min": 0.0,
+      "max": 23.0
+    },
+    "minute": {
+      "group": "time",
+      "description": "минута клика",
+      "null_share": 0.0,
+      "mean": 29.3294,
+      "min": 0.0,
+      "max": 59.0
+    },
+    "second": {
+      "group": "time",
+      "description": "секунда клика",
+      "null_share": 0.0,
+      "mean": 29.5583,
+      "min": 0.0,
+      "max": 59.0
+    },
+    "day": {
+      "group": "time",
+      "description": "день месяца",
+      "null_share": 0.0,
+      "mean": 7.8633,
+      "min": 6.0,
+      "max": 9.0
+    },
+    "dow": {
+      "group": "time",
+      "description": "день недели (1 — воскресенье)",
+      "null_share": 0.0,
+      "mean": 3.8633,
+      "min": 2.0,
+      "max": 5.0
+    },
+    "sec_from_midnight": {
+      "group": "time",
+      "description": "секунд с начала суток",
+      "null_share": 0.0,
+      "mean": 35279.4945,
+      "min": 0.0,
+      "max": 86399.0
+    },
+    "hour_sin": {
+      "group": "time",
+      "description": "sin(2π·hour/24) — циклическое кодирование часа",
+      "null_share": 0.0,
+      "mean": 0.2138,
+      "min": -1.0,
+      "max": 1.0
+    },
+    "hour_cos": {
+      "group": "time",
+      "description": "cos(2π·hour/24) — циклическое кодирование часа",
+      "null_share": 0.0,
+      "mean": -0.0859,
+      "min": -1.0,
+      "max": 1.0
+    },
+    "n_app": {
+      "group": "counts",
+      "description": "всего кликов в значении app за период",
+      "null_share": 0.0,
+      "mean": 17041768.8594,
+      "min": 1.0,
+      "max": 33037574.0
+    },
+    "n_device": {
+      "group": "counts",
+      "description": "всего кликов в значении device за период",
+      "null_share": 0.0,
+      "mean": 161490862.9423,
+      "min": 1.0,
+      "max": 170908408.0
+    },
+    "n_os": {
+      "group": "counts",
+      "description": "всего кликов в значении os за период",
+      "null_share": 0.0,
+      "mean": 21113248.3819,
+      "min": 1.0,
+      "max": 43374711.0
+    },
+    "n_channel": {
+      "group": "counts",
+      "description": "всего кликов в значении channel за период",
+      "null_share": 0.0,
+      "mean": 4317776.4514,
+      "min": 1.0,
+      "max": 14275293.0
+    },
+    "n_ip": {
+      "group": "counts",
+      "description": "всего кликов с IP за период",
+      "null_share": 0.0,
+      "mean": 44278.6378,
+      "min": 1.0,
+      "max": 1212400.0
+    },
+    "n_ip_app": {
+      "group": "counts",
+      "description": "кликов с IP в значении app за период",
+      "null_share": 0.0,
+      "mean": 4635.0229,
+      "min": 1.0,
+      "max": 200257.0
+    },
+    "n_ip_device": {
+      "group": "counts",
+      "description": "кликов с IP в значении device за период",
+      "null_share": 0.0,
+      "mean": 34331.826,
+      "min": 1.0,
+      "max": 1046894.0
+    },
+    "n_ip_os": {
+      "group": "counts",
+      "description": "кликов с IP в значении os за период",
+      "null_share": 0.0,
+      "mean": 4843.0223,
+      "min": 1.0,
+      "max": 257826.0
+    },
+    "n_ip_channel": {
+      "group": "counts",
+      "description": "кликов с IP в значении channel за период",
+      "null_share": 0.0,
+      "mean": 1611.1932,
+      "min": 1.0,
+      "max": 96090.0
+    },
+    "nuniq_ip_per_app": {
+      "group": "uniqueness",
+      "description": "число разных IP у значения app (approx_count_distinct)",
+      "null_share": 0.0,
+      "mean": 137505.2841,
+      "min": 1.0,
+      "max": 172302.0
+    },
+    "nuniq_ip_per_device": {
+      "group": "uniqueness",
+      "description": "число разных IP у значения device (approx_count_distinct)",
+      "null_share": 0.0,
+      "mean": 227815.7268,
+      "min": 1.0,
+      "max": 237579.0
+    },
+    "nuniq_ip_per_os": {
+      "group": "uniqueness",
+      "description": "число разных IP у значения os (approx_count_distinct)",
+      "null_share": 0.0,
+      "mean": 99009.312,
+      "min": 1.0,
+      "max": 138645.0
+    },
+    "nuniq_ip_per_channel": {
+      "group": "uniqueness",
+      "description": "число разных IP у значения channel (approx_count_distinct)",
+      "null_share": 0.0,
+      "mean": 92859.0163,
+      "min": 1.0,
+      "max": 138607.0
+    },
+    "nuniq_app_per_ip": {
+      "group": "uniqueness",
+      "description": "число разных приложений у IP (точно: первый клик пары IP × приложение)",
+      "null_share": 0.0,
+      "mean": 64.8572,
+      "min": 1.0,
+      "max": 259.0
+    },
+    "nuniq_channel_per_ip": {
+      "group": "uniqueness",
+      "description": "число разных каналов у IP (точно: первый клик пары IP × канал)",
+      "null_share": 0.0,
+      "mean": 113.1049,
+      "min": 1.0,
+      "max": 163.0
+    },
+    "nuniq_device_per_ip": {
+      "group": "uniqueness",
+      "description": "число разных устройств у IP (точно: первый клик пары IP × устройство)",
+      "null_share": 0.0,
+      "mean": 26.2928,
+      "min": 1.0,
+      "max": 464.0
+    },
+    "delta_prev_ip": {
+      "group": "window",
+      "description": "секунд с предыдущего клика этого же IP",
+      "null_share": 0.00153,
+      "mean": 93.5376,
+      "min": 0.0,
+      "max": 218978.0
+    },
+    "delta_next_ip": {
+      "group": "window",
+      "description": "секунд до следующего клика этого же IP",
+      "null_share": 0.00153,
+      "mean": 93.5376,
+      "min": 0.0,
+      "max": 218978.0
+    },
+    "n_ip_60s": {
+      "group": "window",
+      "description": "кликов с IP за предыдущие 60 с, включая текущий",
+      "null_share": 0.0,
+      "mean": 19.0509,
+      "min": 1.0,
+      "max": 982.0
+    },
+    "n_ip_600s": {
+      "group": "window",
+      "description": "кликов с IP за предыдущие 10 мин, включая текущий",
+      "null_share": 0.0,
+      "mean": 154.4981,
+      "min": 1.0,
+      "max": 7720.0
+    },
+    "te_app": {
+      "group": "target_encoding",
+      "description": "target encoding: доля установок по app, посчитанная только по прошлым суткам",
+      "null_share": 0.05022,
+      "mean": 0.0025,
+      "min": 1.8404814865758415e-06,
+      "max": 0.7742765133262405
+    },
+    "te_channel": {
+      "group": "target_encoding",
+      "description": "target encoding: доля установок по channel, посчитанная только по прошлым суткам",
+      "null_share": 0.05022,
+      "mean": 0.003,
+      "min": 1.245936940896295e-05,
+      "max": 0.7850419358631623
+    },
+    "te_device": {
+      "group": "target_encoding",
+      "description": "target encoding: доля установок по device, посчитанная только по прошлым суткам",
+      "null_share": 0.05022,
+      "mean": 0.0023,
+      "min": 1.958121902067118e-06,
+      "max": 0.2449451838343904
+    },
+    "te_os": {
+      "group": "target_encoding",
+      "description": "target encoding: доля установок по os, посчитанная только по прошлым суткам",
+      "null_share": 0.05022,
+      "mean": 0.0024,
+      "min": 2.748669684301605e-06,
+      "max": 0.908205320538359
+    },
+    "te_app_channel": {
+      "group": "target_encoding",
+      "description": "target encoding: доля установок по app × channel, посчитанная только по прошлым суткам",
+      "null_share": 0.05022,
+      "mean": 0.0025,
+      "min": 1.8404814865758415e-06,
+      "max": 0.9039640506794481
+    },
+    "ip": {
+      "group": "ids",
+      "description": "исходный идентификатор клика",
+      "null_share": 0.0,
+      "mean": 90886.0104,
+      "min": 1.0,
+      "max": 364778.0
+    },
+    "app": {
+      "group": "ids",
+      "description": "исходный идентификатор клика",
+      "null_share": 0.0,
+      "mean": 12.0116,
+      "min": 0.0,
+      "max": 768.0
+    },
+    "device": {
+      "group": "ids",
+      "description": "исходный идентификатор клика",
+      "null_share": 0.0,
+      "mean": 21.993,
+      "min": 0.0,
+      "max": 4227.0
+    },
+    "os": {
+      "group": "ids",
+      "description": "исходный идентификатор клика",
+      "null_share": 0.0,
+      "mean": 22.7501,
+      "min": 0.0,
+      "max": 956.0
+    },
+    "channel": {
+      "group": "ids",
+      "description": "исходный идентификатор клика",
+      "null_share": 0.0,
+      "mean": 269.29,
+      "min": 0.0,
+      "max": 500.0
+    }
+  },
+  "cache": {
+    "enabled": true,
+    "level": "MEMORY_AND_DISK",
+    "cold_scan_sec": 60.5,
+    "warm_scan_sec": 3.9,
+    "speedup": 15.71
+  }
+}

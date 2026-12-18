@@ -1,0 +1,30 @@
+{
+  "csv_path": "/repo/data/work/train.csv",
+  "csv_bytes": 7537649302,
+  "header_ok": true,
+  "schema": {
+    "ip": "IP-адрес пользователя (анонимизированный id)",
+    "app": "id мобильного приложения, на клик которого ведётся реклама",
+    "device": "id модели устройства",
+    "os": "id операционной системы",
+    "channel": "id рекламного канала издателя",
+    "click_time": "время клика по рекламе",
+    "attributed_time": "время установки приложения; пусто, если установки не было",
+    "is_attributed": "целевая переменная: клик привёл к установке приложения (1) или нет (0)"
+  },
+  "spark_types": {
+    "ip": "bigint",
+    "app": "int",
+    "device": "int",
+    "os": "int",
+    "channel": "int",
+    "click_time": "timestamp",
+    "attributed_time": "timestamp",
+    "is_attributed": "tinyint"
+  },
+  "sample_rows": 200000,
+  "sample_bad_rows": 0,
+  "positive_rate_sample": 0.00174,
+  "click_time_min": "2017-11-06 14:32:21",
+  "click_time_max": "2017-11-06 16:03:49"
+}

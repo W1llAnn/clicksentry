@@ -1,0 +1,33 @@
+# Локальный Airflow для ClickSentry: API-server, scheduler и triggerer в одном контейнере
+# (command: standalone), репозиторий смонтирован в /opt/airflow/clicksentry.
+#
+#   docker build -t clicksentry-dev -f docker/dev/Dockerfile .
+#   docker compose -f docker/airflow/docker-compose.yml up     # образ clicksentry-airflow соберётся при первом запуске
+#
+# Запуск DAG: UI http://localhost:8080 → DAGs → clicksentry_fraud_pipeline → Trigger,
+# или без UI:
+#   docker compose -f docker/airflow/docker-compose.yml run --rm airflow \
+#       airflow dags test clicksentry_fraud_pipeline
+services:
+  airflow:
+    build:
+      context: ../..
+      dockerfile: docker/airflow/Dockerfile
+    image: clicksentry-airflow
+    command: standalone
+    # те же лимиты, что и у scripts/docker_run.sh по умолчанию: задачи DAG работают с синтетикой или выборкой.
+    # Для полного датасета поднимите (например cpus: 6, mem_limit: 16g)
+    cpus: 4
+    mem_limit: 8g
+    environment:
+      CLICKSENTRY_PROFILE: local            # профиль пайплайна; секреты передайте через env_file
+      CLICKSENTRY_EXTRA_ARGS: "--set spark.driver_memory=4g"
+      PYTHONIOENCODING: utf-8
+    ports:
+      - "8080:8080"
+    volumes:
+      - ../..:/opt/airflow/clicksentry
+      - airflow-logs:/opt/airflow/logs
+
+volumes:
+  airflow-logs:

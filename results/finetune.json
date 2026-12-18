@@ -1,0 +1,228 @@
+{
+  "periods": {
+    "new_fit": {
+      "start": "2017-11-09 06:00",
+      "end": "2017-11-09 08:00",
+      "role": "новые данные: дотюнинг",
+      "rows": 6620355,
+      "positives": 18457
+    },
+    "new_stop": {
+      "start": "2017-11-09 08:00",
+      "end": "2017-11-09 09:00",
+      "role": "новые данные: early stopping",
+      "rows": 2756131,
+      "positives": 8614
+    },
+    "new_check": {
+      "start": "2017-11-09 09:00",
+      "end": "2017-11-09 17:00",
+      "role": "новые данные: проверка",
+      "rows": 22503954,
+      "positives": 55371
+    }
+  },
+  "base_trees": 143,
+  "added_trees": 45,
+  "best_iteration": 188,
+  "early_stopping_auc": 0.9668834773076037,
+  "params": {
+    "objective": "binary",
+    "metric": "auc",
+    "verbosity": -1,
+    "num_threads": 12,
+    "learning_rate": 0.03,
+    "num_leaves": 63,
+    "feature_fraction": 0.8,
+    "bagging_fraction": 0.8,
+    "bagging_freq": 1,
+    "min_data_in_leaf": 50,
+    "max_bin": 255,
+    "verbose": -1
+  },
+  "fit_rows": 387728,
+  "fit_positives": 18457,
+  "negative_fraction": 0.05591422345513366,
+  "stop_rows": 2756131,
+  "data_prep_sec": 6.1,
+  "train_sec": 28.6,
+  "predict_sec": 16.4,
+  "new_check": {
+    "rows": 4342897,
+    "positives": 10646,
+    "positive_rate": 0.002451,
+    "mean_score": {
+      "lgbm": 0.0027291388056566736,
+      "lgbm_finetuned": 0.002570367739146565
+    },
+    "psi_vs_test": {
+      "lgbm": null,
+      "lgbm_finetuned": null
+    },
+    "models": {
+      "lgbm": {
+        "roc_auc": 0.9752032445925523,
+        "pr_auc": 0.6885632116928485,
+        "logloss": 0.0058108215365983845,
+        "brier_score": 0.0011644079790787377,
+        "mean_score": 0.0027291388056566736,
+        "positive_rate": 0.0024513590812768526,
+        "at_0_5": {
+          "threshold": 0.5,
+          "tp": 5812,
+          "fp": 905,
+          "fn": 4834,
+          "tn": 4331346,
+          "precision": 0.865267,
+          "recall": 0.545933,
+          "f1": 0.66947
+        },
+        "best_f1": {
+          "threshold": 0.4180280268192291,
+          "f1": 0.6760359154536836
+        },
+        "fraud_cut": {
+          "cut_share": 0.2,
+          "cut_rows": 868579,
+          "score_threshold": 4.707120024249889e-05,
+          "removed_clean": 868568,
+          "lost_downloads": 11,
+          "kept_useless": 3463683,
+          "kept_downloads": 10635,
+          "downloads_lost_share": 0.001033,
+          "removed_precision": 0.999987,
+          "traffic_cleaned_share": 0.200489
+        }
+      },
+      "lgbm_finetuned": {
+        "roc_auc": 0.975860874559493,
+        "pr_auc": 0.6903457006454942,
+        "logloss": 0.005743202696213621,
+        "brier_score": 0.0011553905632275512,
+        "mean_score": 0.002570367739146565,
+        "positive_rate": 0.0024513590812768526,
+        "at_0_5": {
+          "threshold": 0.5,
+          "tp": 5784,
+          "fp": 869,
+          "fn": 4862,
+          "tn": 4331382,
+          "precision": 0.869382,
+          "recall": 0.543303,
+          "f1": 0.668709
+        },
+        "best_f1": {
+          "threshold": 0.36483532190322876,
+          "f1": 0.676364431805753
+        },
+        "fraud_cut": {
+          "cut_share": 0.2,
+          "cut_rows": 868579,
+          "score_threshold": 4.394804636831395e-05,
+          "removed_clean": 868563,
+          "lost_downloads": 16,
+          "kept_useless": 3463688,
+          "kept_downloads": 10630,
+          "downloads_lost_share": 0.001503,
+          "removed_precision": 0.999982,
+          "traffic_cleaned_share": 0.200488
+        }
+      }
+    },
+    "business_cut": {
+      "lgbm": [
+        {
+          "cut_share": 0.05,
+          "cut_rows": 217145,
+          "score_threshold": 1.6749023416195996e-05,
+          "downloads_lost": 1,
+          "downloads_lost_share": 9.4e-05,
+          "downloads_kept_share": 0.999906
+        },
+        {
+          "cut_share": 0.1,
+          "cut_rows": 434290,
+          "score_threshold": 2.611560012155678e-05,
+          "downloads_lost": 3,
+          "downloads_lost_share": 0.000282,
+          "downloads_kept_share": 0.999718
+        },
+        {
+          "cut_share": 0.2,
+          "cut_rows": 868579,
+          "score_threshold": 4.707120024249889e-05,
+          "downloads_lost": 11,
+          "downloads_lost_share": 0.001033,
+          "downloads_kept_share": 0.998967
+        },
+        {
+          "cut_share": 0.3,
+          "cut_rows": 1302869,
+          "score_threshold": 6.87726351316087e-05,
+          "downloads_lost": 32,
+          "downloads_lost_share": 0.003006,
+          "downloads_kept_share": 0.996994
+        },
+        {
+          "cut_share": 0.5,
+          "cut_rows": 2171448,
+          "score_threshold": 0.00013553998724091798,
+          "downloads_lost": 127,
+          "downloads_lost_share": 0.011929,
+          "downloads_kept_share": 0.988071
+        }
+      ],
+      "lgbm_finetuned": [
+        {
+          "cut_share": 0.05,
+          "cut_rows": 217145,
+          "score_threshold": 1.4513681890093721e-05,
+          "downloads_lost": 1,
+          "downloads_lost_share": 9.4e-05,
+          "downloads_kept_share": 0.999906
+        },
+        {
+          "cut_share": 0.1,
+          "cut_rows": 434290,
+          "score_threshold": 2.4225386368925683e-05,
+          "downloads_lost": 2,
+          "downloads_lost_share": 0.000188,
+          "downloads_kept_share": 0.999812
+        },
+        {
+          "cut_share": 0.2,
+          "cut_rows": 868579,
+          "score_threshold": 4.394804636831395e-05,
+          "downloads_lost": 16,
+          "downloads_lost_share": 0.001503,
+          "downloads_kept_share": 0.998497
+        },
+        {
+          "cut_share": 0.3,
+          "cut_rows": 1302869,
+          "score_threshold": 6.486951315309852e-05,
+          "downloads_lost": 31,
+          "downloads_lost_share": 0.002912,
+          "downloads_kept_share": 0.997088
+        },
+        {
+          "cut_share": 0.5,
+          "cut_rows": 2171448,
+          "score_threshold": 0.00014166462642606348,
+          "downloads_lost": 118,
+          "downloads_lost_share": 0.011084,
+          "downloads_kept_share": 0.988916
+        }
+      ]
+    }
+  },
+  "delta": {
+    "roc_auc": 0.000658,
+    "pr_auc": 0.001782,
+    "logloss": -6.8e-05,
+    "brier_score": -9e-06
+  },
+  "min_auc_gain": 0.002,
+  "decision": "lgbm",
+  "model_path": "models/lgbm/finetuned/model.txt"
+}

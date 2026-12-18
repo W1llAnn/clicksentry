@@ -9,6 +9,7 @@ from ..etl.io import read_clicks_parquet
 from ..results import load_json, save_json
 from ..spark import get_spark
 from ..storage import Store
+from ..summary import finalize_run
 from ..training.split import holdout_frame, read_features, time_split
 from . import spec
 from .clickhouse import load_marts, table_name
@@ -81,4 +82,6 @@ def run_refresh_dashboard(cfg: Config, store: Store) -> dict:
     note = f"→ {status['table']}" if "table" in status else f"— ClickHouse пропущен: {status['skipped']}"
     print(f"refresh_dashboard: витрина предсказаний {rows:,} строк, порог фрода {threshold:.6f} {note}")
     print("Дашборд DataLens: подключение → ClickHouse, чарты по docs/dashboard.md")
+    # это последний шаг: обновляем сводку и график времени вместе с их копиями в models/report/
+    finalize_run(cfg, store, pending={"refresh_dashboard": info})
     return info
