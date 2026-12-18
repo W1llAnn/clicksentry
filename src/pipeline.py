@@ -42,6 +42,15 @@ STEPS: list[Step] = [
     Step("train_lgbm", "src.training.lgbm", "run_lgbm", ("build_features",), "LightGBM"),
     Step("finetune_lgbm", "src.training.finetune", "run_finetune", ("train_lgbm",), "дотюнинг на «новых данных»"),
     Step("evaluate", "src.training.evaluate", "run_evaluate", ("train_baseline", "train_lgbm"), "метрики по периодам, бизнес-таблицы"),
+    Step(
+        "build_visualizations",
+        "src.visualize",
+        "run_visualize",
+        ("evaluate", "build_marts", "bench_compression", "finetune_lgbm"),
+        "графики для отчёта",
+    ),
+    Step("export_artifacts", "src.training.export", "run_export_artifacts", ("build_visualizations",), "артефакты в models/"),
+    Step("refresh_dashboard", "src.marts.build", "run_refresh_dashboard", ("export_artifacts",), "витрина предсказаний → ClickHouse"),
 ]
 
 STEPS_BY_NAME = {step.name: step for step in STEPS}
@@ -123,6 +132,9 @@ def execute(cfg, steps: list[Step], stop_session: bool = True) -> dict[str, dict
         }
     )
     save_json(cfg, RUN_INFO, run)
+    from .summary import finalize_run
+
+    finalize_run(cfg)  # производные файлы прогона: сводка и график времени шагов
     print("-" * 72)
     durations = {name: run["steps"].get(name, {}).get("duration_sec", 0.0) for name in executed}
     for name, seconds in durations.items():

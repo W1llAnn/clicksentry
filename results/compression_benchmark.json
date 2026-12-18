@@ -1,0 +1,50 @@
+{
+  "sample_rows": 5000000,
+  "results": [
+    {
+      "format": "csv",
+      "codec": "-",
+      "bytes": 228482049,
+      "write_sec": 7.0,
+      "read_sec": 1.7,
+      "rows": 5000000,
+      "ratio_vs_csv": 1.0
+    },
+    {
+      "format": "parquet",
+      "codec": "none",
+      "bytes": 28401958,
+      "write_sec": 4.1,
+      "read_sec": 0.5,
+      "rows": 5000000,
+      "ratio_vs_csv": 8.04
+    },
+    {
+      "format": "parquet",
+      "codec": "snappy",
+      "bytes": 26176402,
+      "write_sec": 4.1,
+      "read_sec": 0.4,
+      "rows": 5000000,
+      "ratio_vs_csv": 8.73
+    },
+    {
+      "format": "parquet",
+      "codec": "gzip",
+      "bytes": 20842304,
+      "write_sec": 4.5,
+      "read_sec": 0.5,
+      "rows": 5000000,
+      "ratio_vs_csv": 10.96
+    },
+    {
+      "format": "parquet",
+      "codec": "zstd",
+      "bytes": 20307238,
+      "write_sec": 4.2,
+      "read_sec": 0.5,
+      "rows": 5000000,
+      "ratio_vs_csv": 11.25
+    }
+  ]
+}

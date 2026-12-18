@@ -1,0 +1,29 @@
+{
+  "marts": {
+    "hourly": {
+      "rows": 75,
+      "table": "mart_hourly_clicks",
+      "skipped": "clickhouse.enabled=false"
+    },
+    "funnel": {
+      "rows": 75,
+      "table": "mart_hour_funnel",
+      "skipped": "clickhouse.enabled=false"
+    },
+    "channel": {
+      "rows": 202,
+      "table": "mart_channel_rate",
+      "skipped": "clickhouse.enabled=false"
+    },
+    "device_os": {
+      "rows": 5431,
+      "table": "mart_device_os",
+      "skipped": "clickhouse.enabled=false"
+    },
+    "top_ip": {
+      "rows": 1000,
+      "table": "mart_top_ip",
+      "skipped": "clickhouse.enabled=false"
+    }
+  }
+}

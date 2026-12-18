@@ -1,0 +1,31 @@
+{
+  "rows_in": 184903890,
+  "rows_bad": 0,
+  "bad_rows_ratio": 0.0,
+  "null_click_time": 0,
+  "null_ids": 0,
+  "negative_ids": 0,
+  "bad_target": 0,
+  "attributed_before_click": 0,
+  "rows_out": 181274795,
+  "duplicates_removed": 3629095,
+  "dedup_keys": [
+    "ip",
+    "app",
+    "device",
+    "os",
+    "channel",
+    "click_time"
+  ],
+  "positives": 456592,
+  "positive_rate": 0.002519,
+  "parquet_bytes": 1215253903,
+  "files": 75,
+  "cache": {
+    "enabled": true,
+    "level": "MEMORY_AND_DISK",
+    "cold_scan_sec": 42.7,
+    "warm_scan_sec": 4.3,
+    "speedup": 9.89
+  }
+}
