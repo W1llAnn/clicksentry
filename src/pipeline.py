@@ -36,6 +36,7 @@ STEPS: list[Step] = [
         optional=True,
     ),
     Step("clean_dedup", "src.etl.clean", "run_clean", ("to_parquet",), "чистка и дедупликация"),
+    Step("build_marts", "src.marts.build", "run_build_marts", ("clean_dedup",), "витрины → ClickHouse"),
     Step("build_features", "src.features.build", "run_features", ("clean_dedup",), "признаки"),
     Step("train_baseline", "src.training.baseline", "run_baseline", ("build_features",), "Spark MLlib, логрегрессия"),
     Step("train_lgbm", "src.training.lgbm", "run_lgbm", ("build_features",), "LightGBM"),
